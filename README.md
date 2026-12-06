@@ -45,3 +45,5 @@ Napisz odpowiednie programy dyrektora muzeum, kasjera, pracownika technicznego i
 - Dziecko i opiekun mają jeden wspólny bagaż.
 
 ## Założenia projektowe
+
+- Dyrektor uruchamia pozostałe procesy (`fork` + `exec`), bo musi znać ich PID-y do sygnałów.

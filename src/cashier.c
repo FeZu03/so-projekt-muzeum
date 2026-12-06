@@ -1,1 +1,14 @@
-int main(void) { return 0; }
+#include <stdio.h>
+#include <unistd.h>
+
+
+int main(void){
+    
+    
+    printf("[kasjer] PID: %d | PPID: %d\n",getpid(),getppid());
+    
+    
+
+    return 0;
+
+}
