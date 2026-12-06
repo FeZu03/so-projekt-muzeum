@@ -1,6 +1,6 @@
 CC      = gcc
 CFLAGS  = -Wall -Wextra -std=gnu11 -g -pthread
-BINS    = director cashier security technician visitor
+BINS    = director generator cashier security technician visitor
 
 all: $(addprefix bin/,$(BINS))
 

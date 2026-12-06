@@ -43,3 +43,5 @@ Napisz odpowiednie programy dyrektora muzeum, kasjera, pracownika technicznego i
 - Dzieckiem (także w zasadzie płci) jest osoba poniżej 10 roku życia; jeden opiekun ma jedno dziecko.
 - Dziecko i opiekun zajmują dwa miejsca, wchodzą i wychodzą razem; odmowa wejścia jednej z tych osób dotyczy obu.
 - Dziecko i opiekun mają jeden wspólny bagaż.
+
+## Założenia projektowe
