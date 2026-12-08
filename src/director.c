@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <errno.h>
+#include <signal.h>
 
 pid_t spawn_process(const char *path, const char *name)
 {
@@ -24,10 +25,35 @@ pid_t spawn_process(const char *path, const char *name)
 
 int main(void)
 {
+
+    sigset_t director_set;
+
+    if(sigemptyset(&director_set) == -1)
+    {
+        perror("sigemptyset");
+        exit(1);
+    }
+
+    if(sigaddset(&director_set,SIGUSR1) == -1)
+    {
+        perror("sigaddset");
+        exit(1);
+    }
+
+    if(sigprocmask(SIG_BLOCK,&director_set,NULL) == -1)
+    {
+        perror("sigprocmask");
+        exit(1);
+    }
+
     pid_t pid = spawn_process("./bin/cashier", "cashier");
     pid_t pid2 = spawn_process("./bin/technician", "technician");
 
     printf("[dyrektor] PID: %d | kasjer: %d | technik: %d\n", getpid(), pid, pid2);
+    if(kill(pid,SIGUSR1) == -1){
+        perror("kill");
+        exit(1);
+    }
 
     int status;
 
