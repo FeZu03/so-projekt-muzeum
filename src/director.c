@@ -49,7 +49,9 @@ int main(void)
                 printf("[dyrektor] dziecko: %d zakonczylo sie ze statusem: %d\n", finished_pid, WEXITSTATUS(status));
             }
             else {
-                printf("[dyrektor] dziecko %d napotkalo jakis problem\n", finished_pid);
+                if(WIFSIGNALED(status)) {
+                    printf("[dyrektor] dziecko: %d zostalo zabite przez sygnal o numerze: %d \n",finished_pid,WTERMSIG(status));
+                }
             }
         }
     }
