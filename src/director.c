@@ -50,6 +50,7 @@ int main(void)
     pid_t pid2 = spawn_process("./bin/technician", "technician");
 
     printf("[dyrektor] PID: %d | kasjer: %d | technik: %d\n", getpid(), pid, pid2);
+
     if(kill(pid,SIGUSR1) == -1){
         perror("kill");
         exit(1);

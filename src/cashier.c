@@ -2,6 +2,7 @@
 #include <unistd.h>
 #include <signal.h>
 #include <stdlib.h>
+#include <errno.h>
 
 void handle_sigusr1(int sig)
 {
@@ -17,7 +18,16 @@ int main(void){
     sa.sa_handler = handle_sigusr1;
     sigemptyset(&sa.sa_mask);
     sa.sa_flags = 0;
+
+    /*maski*/
     sigset_t block_set;
+    sigset_t wait_set;
+
+    if(sigemptyset(&wait_set) == -1)
+    {
+        perror("sigemptyset");
+        exit(1);
+    }
 
     if(sigemptyset(&block_set) == -1)
     {
@@ -47,15 +57,20 @@ int main(void){
         exit(1);
     }
 
+    printf("czekam\n");
 
-
-    if(sigprocmask(SIG_UNBLOCK,&block_set,NULL) == -1)
+    /* zasniecie z czysta maska */
+    if(sigsuspend(&wait_set) == -1 && errno != EINTR)
     {
-        perror("sigprocmask");
+        perror("sigsuspend");
         exit(1);
     }
-    /* odblokowanie */
+    
 
+    
+    
+    
+    printf("koniec roboty\n");
     return 0;
 
 }
