@@ -1,9 +1,12 @@
+#include "log.h"
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <sys/wait.h>
 #include <errno.h>
 #include <signal.h>
+#include <fcntl.h>
+#include <string.h>
 
 pid_t spawn_process(const char *path, const char *name)
 {
@@ -25,6 +28,10 @@ pid_t spawn_process(const char *path, const char *name)
 
 int main(void)
 {
+
+    char buf[64];
+    snprintf(buf,sizeof(buf),"[dyrektor] PID: %d\n",getpid());
+    save_log(buf);
 
     sigset_t director_set;
 

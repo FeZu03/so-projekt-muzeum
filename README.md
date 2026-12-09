@@ -47,3 +47,4 @@ Napisz odpowiednie programy dyrektora muzeum, kasjera, pracownika technicznego i
 ## Założenia projektowe
 
 - Dyrektor uruchamia pozostałe procesy (`fork` + `exec`), bo musi znać ich PID-y do sygnałów.
+- Wszystkie procesy zapisują logi do wspólnego pliku `logs.txt` (moduł `log.c`).

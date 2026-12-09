@@ -3,6 +3,8 @@
 #include <signal.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <fcntl.h>
+#include <string.h>
 
 volatile sig_atomic_t got_signal = 0;
 volatile sig_atomic_t end_signal = 0;

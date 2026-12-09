@@ -4,9 +4,9 @@ BINS    = director generator cashier security technician visitor
 
 all: $(addprefix bin/,$(BINS))
 
-bin/%: src/%.c src/common.h
+bin/%: src/%.c src/common.h src/log.c src/log.h
 	@mkdir -p bin
-	$(CC) $(CFLAGS) -o $@ $<
+	$(CC) $(CFLAGS) -o $@ $< src/log.c
 
 clean:
 	rm -rf bin
