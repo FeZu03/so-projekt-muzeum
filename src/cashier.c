@@ -1,3 +1,4 @@
+#include "log.h"
 #include <stdio.h>
 #include <unistd.h>
 #include <signal.h>
@@ -24,6 +25,9 @@ void handle_sigterm(int sig)
 
 
 int main(void){
+
+    char buf[64];
+
 
     struct sigaction sa;
     sa.sa_handler = handle_sigusr1;
@@ -64,8 +68,8 @@ int main(void){
         perror("sigprocmask");
         exit(1);
     }
-    
-        printf("[kasjer] PID: %d | PPID: %d\n",getpid(),getppid());
+        snprintf(buf,sizeof(buf),"[kasjer] PID: %d | PPID: %d\n",getpid(),getppid());
+        save_log(buf);
 
         /* wywolanie handlera dla SIGUSR1 */
     if (sigaction(SIGUSR1,&sa,NULL) == -1)
@@ -85,7 +89,7 @@ int main(void){
 
 
 
-    printf("czekam\n");
+    save_log("[kasjer] czeka\n");
 
     /* zasniecie z czysta maska */
     for (;;){
@@ -97,13 +101,13 @@ int main(void){
     
     if(got_signal == 1)
     {
-        printf("Dostalem sygnal nr 1\n");
+        save_log("[kasjer] otrzymal sygnal 1\n");
         got_signal = 0;
     }
 
     if(end_signal == 1) 
     {
-        printf("Kasjer zakonczyl prace\n");
+        save_log("[kasjer] konczy prace\n");
         break;
     }
 
@@ -112,7 +116,7 @@ int main(void){
     
     
     
-    printf("koniec roboty\n");
+    save_log("[kasjer] wychodzi z muzeum\n");
     return 0;
 
 }
