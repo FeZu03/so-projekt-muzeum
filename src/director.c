@@ -1,4 +1,5 @@
 #include "log.h"
+#include "common.h"
 #include <stdio.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -7,6 +8,7 @@
 #include <signal.h>
 #include <fcntl.h>
 #include <string.h>
+#include <sys/resource.h>
 
 pid_t spawn_process(const char *path, const char *name)
 {
@@ -92,11 +94,30 @@ int main(int argc, char *argv[])
         exit(1);
     }
 
+    struct rlimit limit;
+
+    if(getrlimit(RLIMIT_NPROC, &limit) == -1)
+    {
+        perror("getrlimit");
+        exit(1);
+    }
+
+    if(limit.rlim_cur != RLIM_INFINITY &&
+        (rlim_t)visitors + PROCESS_RESERVE > limit.rlim_cur)
+    {   
+        fprintf(stderr, "Za duzo zwiedzajacych: limit procesow to %lu\n",
+        (unsigned long)limit.rlim_cur);
+        exit(1);
+    }
+
     char buf[256];
     snprintf(buf,sizeof(buf),"[dyrektor] PID: %d\n",getpid());
     save_log(buf);
 
     snprintf(buf, sizeof(buf), "[dyrektor] liczba zwiedzajacych: %ld\n", visitors);
+    save_log(buf);
+
+    snprintf(buf, sizeof(buf), "[dyrektor] limit procesow: %lu\n", (unsigned long)limit.rlim_cur);
     save_log(buf);
 
 

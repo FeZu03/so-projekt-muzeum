@@ -49,3 +49,5 @@ Napisz odpowiednie programy dyrektora muzeum, kasjera, pracownika technicznego i
 - Dyrektor uruchamia pozostałe procesy (`fork` + `exec`), bo musi znać ich PID-y do sygnałów.
 - Wszystkie procesy zapisują logi do wspólnego pliku `logs.txt` (moduł `log.c`).
 - `spawn_process` blokuje `SIGUSR1` i `SIGTERM` przed `fork()`, dzięki czemu każdy uruchamiany proces ma ochronę od samego startu. Sygnał, który dotrze za wcześnie, nie przerywa działania procesu, tylko czeka na obsługę. Dyrektor po `fork()` przywraca swoją maskę.
+- Liczbę zwiedzających podaje się jako argument dyrektora. Dyrektor sprawdza ją, zanim uruchomi jakikolwiek proces.
+- Maksymalna liczba zwiedzających to limit procesów użytkownika (`RLIMIT_NPROC`) minus zapas 1000 na pozostałe procesy.
