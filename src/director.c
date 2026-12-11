@@ -61,11 +61,42 @@ pid_t spawn_process(const char *path, const char *name)
     return pid;
 }
 
-int main(void)
+int main(int argc, char *argv[])
 {
+    if(argc != 2)
+    {
+        fprintf(stderr,"Uzycie: ./bin/director liczba_zwiedzajacych\n");
+        exit(1);
+    }
+
+    char *end;
+    errno = 0;
+
+    long visitors = strtol(argv[1], &end, 10);
+
+    if (end == argv[1] || *end != '\0')
+    {
+        fprintf(stderr, "Blad: '%s' nie jest poprawna liczba\n", argv[1]);
+        exit(1);
+    }
+
+    if(errno == ERANGE)
+    {
+        fprintf(stderr, "Podano za duza liczbe!\n");
+        exit(1);
+    }
+
+    if (visitors <= 0)
+    {
+        fprintf(stderr, "Liczba zwiedzajacych musi byc wieksza od 0\n");
+        exit(1);
+    }
 
     char buf[256];
     snprintf(buf,sizeof(buf),"[dyrektor] PID: %d\n",getpid());
+    save_log(buf);
+
+    snprintf(buf, sizeof(buf), "[dyrektor] liczba zwiedzajacych: %ld\n", visitors);
     save_log(buf);
 
 
