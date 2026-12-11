@@ -64,7 +64,7 @@ pid_t spawn_process(const char *path, const char *name)
 int main(void)
 {
 
-    char buf[64];
+    char buf[256];
     snprintf(buf,sizeof(buf),"[dyrektor] PID: %d\n",getpid());
     save_log(buf);
 
@@ -84,13 +84,12 @@ int main(void)
     }
 
 
-
+    save_log("[dyrektor] wysyla do kasjera sygnal konca pracy\n");
     if(kill(pid,SIGTERM) == -1){
-    perror("kill");
-    exit(1);
+        perror("kill");
+        exit(1);
     }
 
-    save_log("[dyrektor] wysyla do kasjera sygnal konca pracy\n");
 
 
 

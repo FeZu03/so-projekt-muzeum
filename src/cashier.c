@@ -26,7 +26,7 @@ void handle_sigterm(int sig)
 
 int main(void){
 
-    char buf[64];
+    char buf[256];
 
 
     struct sigaction sa;
