@@ -123,9 +123,10 @@ int main(int argc, char *argv[])
 
     pid_t pid = spawn_process("./bin/cashier", "cashier");
     pid_t pid2 = spawn_process("./bin/technician", "technician");
+    pid_t pid_gen = spawn_process("./bin/generator","generator");
 
   
-    snprintf(buf,sizeof(buf),"[dyrektor] PID: %d | kasjer: %d | technik: %d\n",getpid(),pid,pid2);
+    snprintf(buf,sizeof(buf),"[dyrektor] PID: %d | kasjer: %d | technik: %d | generator: %d\n",getpid(),pid,pid2,pid_gen);
     save_log(buf);
 
     save_log("[dyrektor] wysyla do kasjera sygnal nr 1\n");
