@@ -10,7 +10,7 @@
 #include <string.h>
 #include <sys/resource.h>
 
-pid_t spawn_process(const char *path, const char *name)
+pid_t spawn_process(const char *path, const char *name, const char *arg)
 {
 
     sigset_t block;
@@ -49,7 +49,7 @@ pid_t spawn_process(const char *path, const char *name)
     }
 
     if (pid == 0) {
-        execl(path, name, NULL);
+        execl(path, name, arg, NULL);
         perror("execl");
         exit(1);
     }
@@ -65,7 +65,7 @@ pid_t spawn_process(const char *path, const char *name)
 
 int main(int argc, char *argv[])
 {
-    if(argc != 2)
+    if (argc != 2)
     {
         fprintf(stderr,"Uzycie: ./bin/director liczba_zwiedzajacych\n");
         exit(1);
@@ -76,13 +76,15 @@ int main(int argc, char *argv[])
 
     long visitors = strtol(argv[1], &end, 10);
 
+
+
     if (end == argv[1] || *end != '\0')
     {
         fprintf(stderr, "Blad: '%s' nie jest poprawna liczba\n", argv[1]);
         exit(1);
     }
 
-    if(errno == ERANGE)
+    if (errno == ERANGE)
     {
         fprintf(stderr, "Podano za duza liczbe!\n");
         exit(1);
@@ -120,10 +122,12 @@ int main(int argc, char *argv[])
     snprintf(buf, sizeof(buf), "[dyrektor] limit procesow: %lu\n", (unsigned long)limit.rlim_cur);
     save_log(buf);
 
+    char visitors_str[32];
+    snprintf(visitors_str, sizeof(visitors_str), "%ld", visitors);
 
-    pid_t pid = spawn_process("./bin/cashier", "cashier");
-    pid_t pid2 = spawn_process("./bin/technician", "technician");
-    pid_t pid_gen = spawn_process("./bin/generator","generator");
+    pid_t pid = spawn_process("./bin/cashier", "cashier", NULL);
+    pid_t pid2 = spawn_process("./bin/technician", "technician", NULL);
+    pid_t pid_gen = spawn_process("./bin/generator","generator", visitors_str);
 
   
     snprintf(buf,sizeof(buf),"[dyrektor] PID: %d | kasjer: %d | technik: %d | generator: %d\n",getpid(),pid,pid2,pid_gen);
