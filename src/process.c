@@ -1,4 +1,7 @@
 #include "process.h"
+#include "log.h"
+#include <sys/wait.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -55,4 +58,45 @@ pid_t spawn_process(const char *path, const char *name, const char *arg)
     }
 
     return pid;
+}
+
+
+void wait_for_children(const char *who)
+{
+    int status;
+    char buf[256];
+
+    for (;;)
+    {
+        pid_t finished_pid = wait(&status);
+
+        if (finished_pid == -1)
+        {
+            if (errno == EINTR)
+                continue;
+
+            if (errno == ECHILD)
+            {
+                snprintf(buf, sizeof(buf), "[%s] wszystkie dzieci zakonczyly prace\n", who);
+                save_log(buf);
+                break;
+            }
+
+            perror("wait");
+            exit(1);
+        }
+
+        if (WIFEXITED(status))
+        {
+            snprintf(buf, sizeof(buf), "[%s] dziecko: %d zakonczylo sie ze statusem: %d\n",
+                     who, finished_pid, WEXITSTATUS(status));
+            save_log(buf);
+        }
+        else if (WIFSIGNALED(status))
+        {
+            snprintf(buf, sizeof(buf), "[%s] dziecko: %d zostalo zabite przez sygnal o numerze: %d\n",
+                     who, finished_pid, WTERMSIG(status));
+            save_log(buf);
+        }
+    }
 }

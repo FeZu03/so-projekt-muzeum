@@ -98,36 +98,9 @@ int main(int argc, char *argv[])
     }
 
 
+    wait_for_children("dyrektor");
 
-
-    int status;
-
-    for (;;) {
-        pid_t finished_pid = wait(&status);
-
-        if (finished_pid == -1) {
-            if (errno == ECHILD) {
-                save_log("[dyrektor] wszystkie dzieci zakonczyly prace\n");
-                break;
-            }
-            else {
-                perror("wait");
-                exit(1);
-            }
-        }
-        else {
-            if (WIFEXITED(status)) {
-                snprintf(buf,sizeof(buf),"[dyrektor] dziecko: %d zakonczylo sie ze statusem: %d\n",finished_pid, WEXITSTATUS(status));
-                save_log(buf);
-            }
-            else {
-                if(WIFSIGNALED(status)) {
-                    snprintf(buf,sizeof(buf),"[dyrektor] dziecko: %d zostalo zabite przez sygnal o numerze: %d \n",finished_pid,WTERMSIG(status));
-                    save_log(buf);
-                }
-            }
-        }
-    }
+    
 
     return 0;
 }
