@@ -1,3 +1,4 @@
+#include "process.h"
 #include "common.h"
 #include "log.h"
 #include <stdio.h> 
@@ -43,8 +44,14 @@ int main(int argc, char *argv[])
     snprintf(buf, sizeof(buf), "[generator] ma utworzyc %ld zwiedzajacych\n", count);
     save_log(buf);
     
+    for (long i = 1; i <= count; i++)
+    {
+    char num_str[32];
+    snprintf(num_str, sizeof(num_str), "%ld", i);
+    spawn_process("./bin/visitor", "visitor", num_str);
+    }
     
-    
+    wait_for_children("generator");
 
     return 0;
 }
