@@ -1,6 +1,7 @@
 #include "common.h"
 #include "log.h"
 #include <unistd.h> 
+#include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
@@ -30,8 +31,42 @@ int main(int argc, char *argv[])
     char buf[256];
     snprintf(buf, sizeof(buf), "[zwiedzajacy %ld] PID: %d | PPID: %d\n", num, pid, ppid);
     save_log(buf);
+
     
+    /* Losowanie cech zwiedzajacego */
     
+    srand((unsigned int)(time(NULL) + getpid()));
+
+    //wiek
+    int age = rand() % (AGE_MAX - AGE_MIN + 1) + AGE_MIN;
+
+
+    //plec
+    char gender;
+
+    if (rand() % 2 == 0)
+    {
+        gender = 'K';
+    }
+    else
+    {
+        gender = 'M';
+    }
+
+    // czy z Unii
+    bool eea;
+
+    if (rand() % 100 < NON_EEA_PERCENT)
+    {
+        eea = false;
+    }
+    else
+    {
+        eea = true;
+    }
+
+    snprintf(buf, sizeof(buf), "[zwiedzajacy %ld] wiek: %d | plec: %c | EOG: %d\n",num, age, gender, eea);
+    save_log(buf);
     
     
     

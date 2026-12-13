@@ -4,6 +4,10 @@
 #include <signal.h>
 #include <stdbool.h>
 
+
+/* ---- Procesy ---- */
+#define PROCESS_RESERVE  1000 
+
 /* ---- Godziny otwarcia (minuty od północy) ---- */
 #define OPEN_MIN             (9 * 60)
 #define CLOSE_MIN_NORMAL     (18 * 60)
@@ -12,13 +16,12 @@
 #define FREE_EVENING_START   (18 * 60)   /* darmowy wieczór: pierwszy piątek miesiąca od 18:00 */
 #define SLOT_LEN_MIN         60          /* długość slotu rezerwacji online */
 
-/* ---- Dni tygodnia (indeks używany przez zegar symulacji) ---- */
+/* ---- Dni tygodnia  ---- */
 enum day_of_week {
     DAY_MON = 0, DAY_TUE, DAY_WED, DAY_THU, DAY_FRI, DAY_SAT, DAY_SUN
 };
 
-/* ---- Dni zamknięcia i darmowe wieczory ----
- * day = dzień miesiąca 1..31, month = miesiąc 1..12 */
+/* ---- Dni zamknięcia i darmowe wieczory ---- */
 static inline bool is_holiday(int day, int month)
 {
     return (day == 1 && month == 1) || (day == 1 && month == 5) || (day == 25 && month == 12);
@@ -53,25 +56,22 @@ static inline bool is_free_evening(int day, int month, enum day_of_week dow)
 #define BAG_MAX_Y 35
 #define BAG_MAX_Z 20
 
-/* ---- Kontrola bezpieczeństwa ---- */
-#define SECURITY_POSTS   2    /* dwa stanowiska pracujące równolegle */
-#define POST_CAPACITY    3    /* maks. liczba osób na jednym stanowisku naraz */
-#define MAX_OVERTAKES    5    /* ile osób może przepuścić oczekujący w kolejce */
-
-/* ---- Grupy zwiedzających ---- */
-#define MAX_PARTY_SIZE   2    /* dorosły sam albo dorosły + dziecko */
-#define MIN_N            MAX_PARTY_SIZE   /* N musi pomieścić parę */
 
 /* ---- Polecenia dyrektora ---- */
 #define SIG_STOP_ENTRY   SIGUSR1   /* sygnał1: wstrzymanie wpuszczania */
 #define SIG_RESUME_ENTRY SIGUSR2   /* sygnał2: wznowienie wpuszczania */
 #define SIG_EVACUATE     SIGRTMIN  /* sygnał3: ewakuacja */
 
-#define PROCESS_RESERVE  1000 // zapas na inne procesy
-
 
 /* ---- Generator zwiedzających ---- */
 #define ARRIVAL_DELAY_MIN_MS 100   /* najkrótsza przerwa między przyjściami zwiedzających (ms) */
 #define ARRIVAL_DELAY_MAX_MS 500   /* najdłuższa przerwa między przyjściami zwiedzających (ms) */
+
+
+/* ---- Losowanie cech zwiedzającego (w %) ---- */
+#define RESERVATION_PERCENT  1    /* udział darmowych rezerwacji online */
+#define NON_EEA_PERCENT      20   /* osoby spoza EOG */
+#define BIG_BAG_PERCENT      5    /* bagaż większy niż 55x35x20 */
+#define CHILD_PERCENT        15   /* dorosły przychodzi z dzieckiem */
 
 #endif /* COMMON_H */
