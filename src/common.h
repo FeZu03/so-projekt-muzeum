@@ -69,4 +69,9 @@ static inline bool is_free_evening(int day, int month, enum day_of_week dow)
 
 #define PROCESS_RESERVE  1000 // zapas na inne procesy
 
+
+/* ---- Generator zwiedzających ---- */
+#define ARRIVAL_DELAY_MIN_MS 100   /* najkrótsza przerwa między przyjściami zwiedzających (ms) */
+#define ARRIVAL_DELAY_MAX_MS 500   /* najdłuższa przerwa między przyjściami zwiedzających (ms) */
+
 #endif /* COMMON_H */
